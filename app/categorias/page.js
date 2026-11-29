@@ -1,13 +1,14 @@
 "use client";
 
-import styles from "./Categorias.module.css";
-import { useState } from "react";
+import { useState } from "react"
+import styles from "./categorias.module.css"
+import { categorias as categoriasExemplo} from "@/dados/exemplo"
 import Campo from "@/components/Campo/campo";
-import Botao from "@/components/botao/botao";
+import Botao from "@/components/Botao/botao";
 import Mensagem from "@/components/Mensagem/mensagem";
-import { useSessao } from "@/context/SessaoContext";
+import { useSessao } from "@/lib/sessao";
  
-export default function Categorias() {
+export default function PaginaCategorias() {
     
     const { usuario } = useSessao();
     const [categorias, setCategorias] = useState(categoriasExemplo);
@@ -15,22 +16,20 @@ export default function Categorias() {
     const [erro , setErro] = useState("");
     const [sucesso, setSucesso] = useState("");
 
-
-
-    const adicionarCategoria = () => {
-        if (nome.trim()) {
-            const novaCategoria = {
-                id: categorias.length + 1,
-                nome: nome.trim()
-            };
-            setCategorias([...categorias, novaCategoria]);
-            setNome("");
-            setSucesso("Categoria adicionada com sucesso!");
-            setErro("");
-        } else {
-            setErro("Por favor, informe o nome da categoria.");
-            setSucesso("");
+    const cadastrar = (event) => {
+        event.preventDefault()
+        setSucesso("")
+        const nomeLimpo = nome.trim()
+        
+        if (nomeLimpo === "") {
+            setErro("Informe o nome da categoria.")
+            return
         }
+        const proximoId = Math.max(0, ...categorias.map((c) => c.id)) + 1
+            setCategorias([...categorias, {id : proximoId, nome: nomeLimpo}]);
+            setNome("");
+            setErro("");
+            setSucesso("Categoria adicionada com sucesso!");
     };
 
     return (

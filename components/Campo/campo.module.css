@@ -9,6 +9,7 @@
 .campo label{
     font-weight: bold;
 }
+
 .campo input {
      width: 100%; 
      min-width: 0; 
@@ -19,6 +20,7 @@
 .campo small { 
     color: #a52222; 
 }
+
 .entrada, .comErro{
     width: 100%;
     padding: 0.6rem;

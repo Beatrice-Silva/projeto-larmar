@@ -3,11 +3,10 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Campo from "@/components/Campo/campo";
-import Botao from "@/components/botao/botao";
+import Botao from "@/components/Botao/botao";
 import Mensagem from "@/components/Mensagem/mensagem";
 import styles from "./cadastro.module.css";
 
-// Rota "/cadastro" criar conta (nome, e-mail e senha), no mesmo jeito do login.
 export default function Cadastro() {
   const router = useRouter();
   const [nome, setNome] = useState("");
@@ -21,7 +20,7 @@ export default function Cadastro() {
       setErro("Preencha nome, e-mail e senha.");
       return;
     }
-    // etapa 3: a API responde 409 se o e-mail já existe
+    
     router.replace("/login");
   };
 

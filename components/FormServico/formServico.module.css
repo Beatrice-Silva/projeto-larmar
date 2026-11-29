@@ -1,7 +1,21 @@
-/*forServico{
-
+.formulario {
+  max-width: 560px;
+  padding: 1.5rem;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
 }
 
-comErro{
-    
-}*/
+.linha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espaco);
+}
+
+
+@media (max-width: 420px) {
+  .linha {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

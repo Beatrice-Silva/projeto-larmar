@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Cabecalho from "@/components/Cabecalho/cabecalho";
-import Carregando from "@/components/Carregando/Carregando";
+
+import Carregando from "@/carregando/carregando";
 import "./globals.css";
 
 export const metadata = {

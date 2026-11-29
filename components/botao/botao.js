@@ -1,17 +1,13 @@
-import styles from "./Botao.module.css";
+import styles from "./botao.module.css";
 
 export default function Botao({
+  variante = "principal",
   children,
   type = "button",
-  variante = "primario",
-  ...props
-}) {
+  ...resto}) {
   return (
-    <button
-      {...props}
-      type={type}
-      className={`${styles.botao} ${styles[variante] ?? ""}`}
-    >
+    <button className={`${styles.botao} ${styles[variante]}`}
+    {...resto}>
       {children}
     </button>
   );

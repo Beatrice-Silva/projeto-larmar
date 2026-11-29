@@ -1,23 +1,30 @@
-/* Botao.module.css */
-.botao { 
-    padding: 0.65rem 1rem; 
-    border: 0; 
-    border-radius: 0.5rem; 
-    cursor: pointer; 
+.botao {
+  padding: 0.6rem 1.1rem;
+  border: 2px solid transparent;
+  border-radius: var(--raio);
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
 }
 
-.primario { 
-    background: #1d4ed8; 
-    color: white; 
-}
-
-.secundario { 
-    background: #e5e7eb; 
+.botao:disabled {
     
-    color: #111827; 
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
-.perigo { 
-    background: #b91c1c; 
-    color: white; 
+.principal {
+  background: var(--cor-principal);
+  color: #fff;
+}
+
+.secundario {
+  background: transparent;
+  border-color: var(--cor-principal);
+  color: var(--cor-principal);
+}
+
+.perigo {
+  background: var(--cor-perigo);
+  color: #fff;
 }

@@ -1,21 +1,17 @@
-"use client"
+"use client";
+
 import { useState } from "react";
+import FiltroCategorias from 
+"@/components/FiltroCategoria/FiltroCategoria";
+import ListaServicos 
+from "@/components/ListaServicos/ListaServicos";
 import { servicos, categorias } from "@/dados/exemplo";
-import CardServico from "@/components/CardServico/CardServico";
-import FiltroCategorias from "@/components/FiltroCategorias/FiltroCategorias";
-import Mensagem from "@/components/Mensagem/mensagem";
-import styles from "./page.module.css";
 
-//lista de servicos com o filtro
-// Rota "/" a listagem
-
-// A página guarda o filtro; os componentes só mostram.
+// Rota "/": a listagem. A página guarda o filtro; os componentes só mostram.
 export default function PaginaInicial() {
   const [categoria, setCategoria] = useState(0); // 0 = todas
 
-  // derivar em vez de guardar
-  // a lista filtrada é calculada a cada render
-  const visiveis =
+   const visiveis =
     categoria === 0 ? servicos : servicos.filter((s) => s.categoriaId === categoria);
 
   return (
@@ -26,12 +22,7 @@ export default function PaginaInicial() {
         selecionada={categoria}
         aoMudar={setCategoria}
       />
-      {visiveis.length === 0 && <Mensagem>Nenhum serviço nesta categoria.</Mensagem>}
-      <ul className={styles.grade}>
-        {visiveis.map((servico) => (
-          <CardServico key={servico.id} servico={servico} />
-        ))}
-      </ul>
+      <ListaServicos servicos={visiveis} />
     </>
   );
 }

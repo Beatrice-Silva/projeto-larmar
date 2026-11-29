@@ -1,27 +1,38 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import Botao from "@/components/Botao/botao";
+import { useSessao, sair } from "@/lib/sessao";
 import styles from "./cabecalho.module.css";
-import { useSessao } from "@/context/SessaoContext";
-
-const LINKS = [
-  { href: "/", texto: "Início" },
-  { href: "/servicos", texto: "Serviços" },
-  { href: "/categorias", texto: "Categorias" },
-  { href: "/cadastro", texto: "Cadastro" },
-];
 
 export default function Cabecalho() {
-  const caminho = usePathname();
-  const { usuario, fazerLogout } = useSessao();
+  const caminho = usePathname(); // a rota atual, ex.: "/servicos/novo"
+  const router = useRouter();
+  const { usuario } = useSessao();
+
+  // "Novo serviço" só aparece para quem está logado
+  const links = [
+    { href: "/", texto: "Serviços" },
+    { href: "/categorias", texto: "Categorias" },
+  ];
+  if (usuario) links.push({ href: "/servicos/novo", texto: "Novo serviço" });
+
+  const fazerLogout = () => {
+    sair();
+    router.push("/");
+  };
 
   return (
-    <header className={styles.Cabecalho}>
-      <Link href="/" className={styles.home}>Resort LarMar</Link>
-      <p>Agendamentos fluídos e práticos</p>
+    <header className={styles.cabecalho}>
+      <div>
+        <Link href="/" className={styles.marca}>
+          Resort LarMar
+        </Link>
+        <p className={styles.lema}>Agendamentos prátricos e rápidos</p>
+      </div>
       <nav className={styles.menu}>
-        {LINKS.map((link) => (
+        {links.map((link) => (
           <Link
             key={link.href}
             href={link.href}
@@ -30,15 +41,22 @@ export default function Cabecalho() {
             {link.texto}
           </Link>
         ))}
-
         {usuario ? (
-          <button type="button" className="botao-secundario" onClick={fazerLogout}>
-            Deslogar ({usuario.nome})
-          </button>
+          <>
+            <span>Olá, {usuario.nome}</span>
+            <Botao variante="secundario" type="button" onClick={fazerLogout}>
+              Sair
+            </Botao>
+          </>
         ) : (
-          <Link href="/login" className={styles.link}>
-            Entrar
-          </Link>
+          <>
+            <Link href="/login" className={styles.link}>
+              Entrar
+            </Link>
+            <Link href="/cadastro" className={styles.link}>
+              Criar conta
+            </Link>
+          </>
         )}
       </nav>
     </header>

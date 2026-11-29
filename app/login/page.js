@@ -1,13 +1,13 @@
 "use client";
 
-import styles from "./login.module.css";
 import { useState } from "react";
+import styles from "./login.module.css";
 import { useRouter } from "next/navigation";
 import Campo from "@/components/Campo/campo";
-import Botao from "@/components/botao/botao";
+import Botao from "@/components/Botao/botao";
 import Mensagem from "@/components/Mensagem/mensagem";
 import { entrar } from "@/lib/sessao";
-import styles from "./login.module.css";
+
 
 //Rota "/login"
 export default function Login() {

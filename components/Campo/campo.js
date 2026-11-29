@@ -1,23 +1,30 @@
-import styles from "./Campo.module.css";
+import styles from "./campo.module.css";
 
 export default function Campo({
   rotulo, 
   id, 
-  type = "text", 
-  erro, 
-  ...props }) {
-    
+  erro,
+  multilinha = false,
+  children, 
+  ...resto 
+}) {
+
+  let Tag = "input"
+  if(multilinha) Tag = "textarea"
+  if(children) Tag = "select"
+
   return (
     <div className={styles.campo}>
       <label htmlFor={id}>{rotulo}</label>
-      <input
-        {...props}
+      <Tag
         id={id}
-        type={type}
+        className={erro ? styles.comErro : styles.entrada}
         aria-invalid={erro ? true : undefined}
-        aria-describedby={erro ? `${id}-erro` : undefined}
-      />
-      {erro && <small id={`${id}-erro`}>{erro}</small>}
+        {...resto}
+      >
+      {children}
+      </Tag>
+      {erro && <span className={styles.erro}>{erro}</span>}
     </div>
-  );
+  )
 }
