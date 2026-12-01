@@ -1,38 +1,59 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import Botao from "@/components/Botao/botao";
 import Mensagem from "@/components/Mensagem/mensagem";
 import ModalConfirmacao from "@/components/ModalConfirmacao/ModalConfirmacao";
-import { useSessao } from "@/lib/sessao";
+import Carregando from "@/carregando/carregando";
+import { useSessao, ehEquipe } from "@/lib/sessao";
+import { chamarApi } from "@/lib/api";
 import { formatarDuracao, formatarPreco } from "@/lib/formatar";
-import { servicos } from "@/dados/exemplo";
 import styles from "./detalhe.module.css";
+
 
 export default function DetalheServico() {
   const { id } = useParams(); // sempre texto!
   const router = useRouter();
   const { usuario } = useSessao();
+  const [ servico, setServico] = useState(null);
+  const [carregando, setCarregando] = useState(true);
+  const [erro, setErro] = useState("");
   const [confirmando, setConfirmando] = useState(false);
+  const [erroExcluir, setErroExcluir] = useState("");
 
-  const servico = servicos.find((s) => s.id === Number(id));
+  useEffect(() => {
+    chamarApi(`/servicos/${id}`)
+      .then((dados) => setServico(dados))
+      .catch((e) => setErro(e.message))
+      .finally(() => setCarregando(false));
+  }, [id]);
 
-  if (!servico) {
-    return (
+  const excluir = async () => {
+    setConfirmando(false);
+    setErroExcluir("");
+    try{
+      await chamarApi(`/servicos/${id}`, {method: "DELETE"});
+      router.push("/");
+    }catch(e){
+      setErroExcluir(e.message);
+    }
+  };
+  if(carregando) return <Carregando />;
+
+  if(erro || !servico){
+    return(
       <>
-        <Mensagem tipo="erro">Serviço não encontrado.</Mensagem>
-        <Link href="/">Voltar para a lista</Link>
+      <Mensagem tipo="erro">
+        {erro || "Serviço não encontrado."}
+        </Mensagem>
+      
+      <Link href="/"> Voltar para a lista</Link>
       </>
-    );
+    )
   }
 
-  const excluir = () => {
-    setConfirmando(false);
-    // etapa 3: aqui entra o DELETE na API
-    router.push("/");
-  };
 
   return (
     <article className={styles.detalhe}>
@@ -41,6 +62,10 @@ export default function DetalheServico() {
       <p className={styles.info}>
         {formatarDuracao(servico.duracaoMin)} · {formatarPreco(servico.preco)}
       </p>
+
+      <Mensagem tipo="erro">
+        {erroExcluir}
+      </Mensagem>
 
       <div className={styles.acoes}>
         <Botao variante="secundario" type="button" onClick={() => router.back()}>

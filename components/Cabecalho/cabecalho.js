@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import Botao from "@/components/Botao/botao";
-import { useSessao, sair } from "@/lib/sessao";
+import { useSessao, sair, ehEquipe } from "@/lib/sessao";
 import styles from "./cabecalho.module.css";
 
 export default function Cabecalho() {
@@ -11,12 +11,12 @@ export default function Cabecalho() {
   const router = useRouter();
   const { usuario } = useSessao();
 
-  // "Novo serviço" só aparece para quem está logado
+  // "Novo serviço" só aparece para a equipe (admin e recepcionista)
   const links = [
     { href: "/", texto: "Serviços" },
     { href: "/categorias", texto: "Categorias" },
   ];
-  if (usuario) links.push({ href: "/servicos/novo", texto: "Novo serviço" });
+  if (ehEquipe(usuario)) links.push({ href: "/servicos/novo", texto: "Novo serviço" });
 
   const fazerLogout = () => {
     sair();
@@ -29,7 +29,7 @@ export default function Cabecalho() {
         <Link href="/" className={styles.marca}>
           Resort LarMar
         </Link>
-        <p className={styles.lema}>Agendamentos prátricos e rápidos</p>
+        <p className={styles.lema}>Agendamentos práticos e rápidos</p>
       </div>
       <nav className={styles.menu}>
         {links.map((link) => (
