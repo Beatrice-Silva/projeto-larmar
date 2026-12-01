@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import Campo from "@/components/Campo/campo";
 import Botao from "@/components/Botao/botao";
 import Mensagem from "@/components/Mensagem/mensagem";
-import styles from "./cadastro.module.css";
 import { chamarApi } from "@/lib/api";
+import styles from "./cadastro.module.css";
 
 export default function Cadastro() {
   const router = useRouter();
@@ -15,31 +15,27 @@ export default function Cadastro() {
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState("");
   const [enviando, setEnviando] = useState(false);
-  
 
-  const enviar = async(event) => {
+  const enviar = async (event) => {
     event.preventDefault();
     if (nome.trim() === "" || email.trim() === "" || senha === "") {
       setErro("Preencha nome, e-mail e senha.");
       return;
     }
-
-    if(senha.length < 6) {
-      setErro("A senha deve ter pelo menos 6 caracteres.");
+    if (senha.length < 6) {
+      setErro("A senha precisa ter pelo menos 6 caracteres.");
       return;
     }
-
     setEnviando(true);
     setErro("");
-
     try {
-      await chamarApi("/auth/cadastro",{
+      await chamarApi("/auth/cadastro", {
         method: "POST",
-        body: nome, email, senha
-      })
+        body: { nome, email, senha },
+      });
       router.replace("/login");
     } catch (e) {
-      //ex: 409 "Este e-mail ja esta cadastrado"
+      // ex.: 409 "Este e-mail já está cadastrado"
       setErro(e.message);
       setEnviando(false);
     }
@@ -69,10 +65,9 @@ export default function Cadastro() {
         value={senha}
         onChange={(e) => setSenha(e.target.value)}
       />
-      <Botao type="submit" disabled={Enviando}>
+       <Botao type="submit" >
         {enviando ? "Criando..." : "Criar conta"}
-      </Botao>
-      
+      </Botao> 
     </form>
-  ); 
+  );
 }

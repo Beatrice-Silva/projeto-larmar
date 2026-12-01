@@ -1,22 +1,21 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import FiltroCategorias from "@/components/FiltroCategoria/FiltroCategoria";
 import ListaServicos from "@/components/ListaServicos/ListaServicos";
 import Mensagem from "@/components/Mensagem/mensagem";
 import Carregando from "@/carregando/carregando";
 import { chamarApi } from "@/lib/api";
 
-// Rota "/": a listagem. A página guarda o filtro; os componentes só mostram.
+// Rota "/": a listagem. A página busca os dados e guarda o filtro; os componentes só mostram.
 export default function PaginaInicial() {
   const [servicos, setServicos] = useState([]);
   const [categorias, setCategorias] = useState([]);
   const [categoria, setCategoria] = useState(0); // 0 = todas
   const [carregando, setCarregando] = useState(true);
-  const [erro, setErro] = useState(""); 
+  const [erro, setErro] = useState("");
 
-
- useEffect(() => {
+  useEffect(() => {
     Promise.all([chamarApi("/servicos"), chamarApi("/categorias")])
       .then(([listaServicos, listaCategorias]) => {
         setServicos(listaServicos);
