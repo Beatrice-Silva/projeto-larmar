@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import Botao from "@/components/Botao/botao";
+import Botao from "@/components/botao/botao";
 import { useSessao, sair, ehEquipe } from "@/lib/sessao";
 import styles from "./cabecalho.module.css";
 

@@ -1,5 +1,5 @@
 
-import Botao from "../Botao/botao";
+import Botao from "../botao/botao";
 import styles from "./ModalConfirmacao.module.css"
 
 export default function ModalConfirmacao({

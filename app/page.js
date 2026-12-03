@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import FiltroCategorias from "@/components/FiltroCategoria/FiltroCategoria";
-import ListaServicos from "@/components/ListaServicos/ListaServicos";
+import ListaServicos from "@/components/ListaServicos/listaServicos";
 import Mensagem from "@/components/Mensagem/mensagem";
 import Carregando from "@/carregando/carregando";
 import { chamarApi } from "@/lib/api";

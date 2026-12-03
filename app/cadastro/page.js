@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Campo from "@/components/Campo/campo";
-import Botao from "@/components/Botao/botao";
+import Botao from "@/components/botao/botao";
 import Mensagem from "@/components/Mensagem/mensagem";
 import { chamarApi } from "@/lib/api";
 import styles from "./cadastro.module.css";
@@ -65,7 +65,7 @@ export default function Cadastro() {
         value={senha}
         onChange={(e) => setSenha(e.target.value)}
       />
-       <Botao type="submit" >
+       <Botao type="submit" disabled={enviando}>
         {enviando ? "Criando..." : "Criar conta"}
       </Botao> 
     </form>

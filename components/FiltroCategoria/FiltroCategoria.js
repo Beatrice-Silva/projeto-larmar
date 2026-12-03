@@ -15,7 +15,7 @@ export default function FiltroCategorias({ categorias, selecionada, aoMudar }){
             key={categoria.id}
             type="button"
             className={selecionada === categoria.id ? styles.ativo : styles.opcao}
-            onClick={() => aoMudar(0)}>
+            onClick={() => aoMudar(categoria.id)}>
                 {categoria.nome}
             </button>
                 

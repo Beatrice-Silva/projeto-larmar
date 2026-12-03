@@ -1,4 +1,4 @@
-"use client"
+/*"use client"
  
 import { useEffect  } from "react"
 import { useRouter } from "next/navigation"
@@ -19,4 +19,4 @@ export default function RotaProtegida({children}){
         if (carregando || !usuario) 
             return <Carregando texto="Verificando login..."/>
             return children;
-}
+}*/

@@ -1,10 +1,9 @@
 "use client"
 
 import { useParams, useRouter } from "next/navigation";
-import FormServico from "@/components/FormServico/FormServico";
+import FormServico from "@/components/FormServico/formServico";
 import RotaProtegida from "@/components/Mensagem/RotaProtegida";
 import Mensagem from "@/components/Mensagem/mensagem";
-//import { servicos, categorias } from "@/dados/exemplo"; 
 import Carregando from "@/carregando/carregando";  
 import { chamarApi } from "@/lib/api";
 

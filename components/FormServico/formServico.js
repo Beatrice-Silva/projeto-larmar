@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Campo from "@/components/Campo/campo";
-import Botao from "@/components/Botao/botao";
+import Botao from "@/components/botao/botao";
 import Mensagem from "../Mensagem/mensagem";
 import styles from "./FormServico.module.css"
 

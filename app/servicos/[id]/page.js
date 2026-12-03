@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import Botao from "@/components/Botao/botao";
+import Botao from "@/components/botao/botao";
 import Mensagem from "@/components/Mensagem/mensagem";
 import ModalConfirmacao from "@/components/ModalConfirmacao/ModalConfirmacao";
 import Carregando from "@/carregando/carregando";
@@ -71,7 +71,7 @@ export default function DetalheServico() {
         <Botao variante="secundario" type="button" onClick={() => router.back()}>
           ← Voltar
         </Botao>
-        {usuario && (
+        {ehEquipe(usuario) && (
           <>
             <Link href={`/servicos/${servico.id}/editar`} className={styles.editar}>
               Editar

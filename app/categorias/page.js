@@ -1,14 +1,13 @@
 "use client";
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import styles from "./categorias.module.css"
-import { categorias as categoriasExemplo} from "@/dados/exemplo"
 import Campo from "@/components/Campo/campo";
-import Botao from "@/components/Botao/botao";
+import Botao from "@/components/botao/botao";
 import Mensagem from "@/components/Mensagem/mensagem";
 import Carregando from "@/carregando/carregando";
 import { useSessao, ehEquipe } from "@/lib/sessao";
-import { chamarApi } from "@/lib/sessao";
+import { chamarApi } from "@/lib/api";
  
 export default function PaginaCategorias() {
     
@@ -36,7 +35,7 @@ export default function PaginaCategorias() {
         setErro("")
         //const nomeLimpo = nome.trim()
         
-        if (nomeLimpo === "") {
+        if (nome.trim() === "") {
             setErro("Informe o nome da categoria.")
             return
         }
