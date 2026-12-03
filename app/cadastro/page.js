@@ -29,7 +29,7 @@ export default function Cadastro() {
     setEnviando(true);
     setErro("");
     try {
-      await chamarApi("/auth/cadastro", {
+      await chamarApi("/cadastro", {
         method: "POST",
         body: { nome, email, senha },
       });
