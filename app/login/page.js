@@ -29,7 +29,7 @@ export default function Login() {
     setErro("");
     
     try {
-      const resposta = await chamarApi("/auth/login", {
+      const resposta = await chamarApi("/login", {
         method: "POST",
         body: { email, senha }
       });
