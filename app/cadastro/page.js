@@ -29,11 +29,11 @@ export default function Cadastro() {
     setEnviando(true);
     setErro("");
     try {
-      await chamarApi("/cadastro", {
+      await chamarApi("/auth/cadastro", {
         method: "POST",
         body: { nome, email, senha },
       });
-      router.replace("/login");
+      router.replace("/auth/login");
     } catch (e) {
       // ex.: 409 "Este e-mail já está cadastrado"
       setErro(e.message);

@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import RotaProtegida from "@/components/Mensagem/RotaProtegida";
-import FormServico from "@/components/FormServico/FormServico";
+import FormServico from "@/components/FormServico/formServico";
 import Mensagem from "@/components/Mensagem/mensagem";
 import Carregando from "@/carregando/carregando";
-import { categorias } from "@/dados/exemplo";
+import { chamarApi } from "@/lib/api";
 
 //Rota /servicos/novo; ganha da pasta [id]
 export default function NovoServico() {
@@ -23,7 +23,7 @@ export default function NovoServico() {
     }, [])
 
     const salvar = async (dados) => {
-        const { nome, descricao, preco, status, categoriaId } = dados;
+        const { nome, duracaoMin, preco, status, categoriaId } = dados;
         await  chamarApi("/servicos", {
             method: "POST",
             body: { nome, duracaoMin, preco, status, categoriaId }

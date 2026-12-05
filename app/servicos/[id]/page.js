@@ -35,7 +35,7 @@ export default function DetalheServico() {
     setErroExcluir("");
     try{
       await chamarApi(`/servicos/${id}`, {method: "DELETE"});
-      router.push("/");
+      router.push("/"); //inicio 
     }catch(e){
       setErroExcluir(e.message);
     }
