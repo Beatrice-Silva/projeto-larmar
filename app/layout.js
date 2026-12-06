@@ -11,9 +11,6 @@ export const metadata = {
   description: "Conheça e escolha os serviços do resort: spa, gastronomia, lazer e passeios.",
 };
 
-// O layout envolve TODAS as páginas: Cabecalho no topo, Rodape no fim
-// e children é a página da rota atual.
-// Suspense: o Next precisa dele porque as páginas leem a URL (useParams, usePathname).
 export default function RootLayout({ children }) {
   return (
     <html lang="pt-BR">

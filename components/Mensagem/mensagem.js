@@ -22,7 +22,6 @@ export default function Mensagem({ tipo = "info", children }) {
   );
 }
 
-
 /*
 <Mensagem tipo="erro">{erro}</Mensagem>
 <Mensagem tipo="sucesso">Categoria cadastrada!</Mensagem>

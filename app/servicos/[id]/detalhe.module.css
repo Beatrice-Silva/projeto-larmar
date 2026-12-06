@@ -1,32 +1,28 @@
-.detalhe{
-    max-width: 640px;
+.categoria {
+  color: var(--cor-principal);
+  font-size: 0.9rem;
+  font-weight: 700;
 }
 
-.categoria{
-    display: inline-block;
-    padding: 0.2rem 0.7rem;
-    border-radius: var(--raio);
-    background: var(--cor-superficie);
-    border: 1px solid var(--cor-borda);
-    font-size: 0.9rem;
+.dado {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: 1rem 1.2rem;
+  height: 100%;
 }
 
-.info{
-    font-size: 1.1rem;
-}
-.acoes{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    align-items: center;
-    margin-top: 1.5rem;
+.dado i {
+  font-size: 1.4rem;
+  color: var(--cor-principal);
 }
 
-.editar{
-    padding: 0.6rem 1rem;
-    border: 1px solid var(--cor-principal);
-    border-radius: var(--raio);
-    color: var(--cor-principal);
-    font-weight: bold;
-    text-decoration: none;
+.dado span {
+  font-size: 0.85rem;
+  color: #4b6b76;
+}
+
+.dado strong {
+  font-size: 1.25rem;
 }

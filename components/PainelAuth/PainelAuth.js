@@ -1,9 +1,15 @@
 import { imagens, fundo } from "@/config/imagens";
 import styles from "./PainelAuth.module.css";
 
-export default function PainelAuth({ icone, titulo, subtitulo, rodape, children }) {
+export default function PainelAuth({ 
+  icone, 
+  titulo, 
+  subtitulo, 
+  rodape, 
+  children 
+}) {
   return (
-    <div className={styles.fundo} style={fundo(imagens.autenticacao)}>
+        <div className={styles.fundo} style={fundo(imagens.autenticacao)}>
       <div className={styles.veu} />
       <div className="container position-relative py-5">
         <div className="row justify-content-center">
@@ -17,7 +23,7 @@ export default function PainelAuth({ icone, titulo, subtitulo, rodape, children 
                 <p className="text-secondary mb-0">{subtitulo}</p>
               </div>
               {children}
-              {rodape && <p className="text-center mt-4 mb-0">{rodape}</p>}
+              {rodape && <div className="text-center mt-4 mb-0">{rodape}</div>}
             </div>
           </div>
         </div>

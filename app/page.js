@@ -8,22 +8,20 @@ import { useSessao } from "@/lib/sessao";
 import { imagens, fotoDaCategoria, iconeDaCategoria, fundo } from "@/config/imagens";
 import styles from "./page.module.css";
 
-// Textos da página: troque à vontade pelos dados reais do resort.
+
 const DESTAQUES = [
   { icone: "bi-tag", texto: "Preço e duração de cada serviço sempre à vista" },
   { icone: "bi-arrow-repeat", texto: "Catálogo mantido e atualizado pela equipe do resort" },
   { icone: "bi-phone", texto: "Acesso pelo celular, sem precisar ligar para a recepção" },
 ];
 
-// ATENÇÃO: o agendamento de horários ainda não existe no sistema.
-// Se for apresentar antes de fazê-lo, troque o texto do passo 3.
 const PASSOS = [
   { icone: "bi-person-plus", titulo: "Crie sua conta", texto: "Cadastre-se em poucos segundos com nome, e-mail e senha." },
   { icone: "bi-stars", titulo: "Escolha os serviços", texto: "Veja spa, gastronomia, lazer e passeios, com a duração e o preço de cada um." },
   { icone: "bi-calendar-check", titulo: "Agende e aproveite", texto: "Marque o seu horário e aproveite a estadia sem filas." },
 ];
 
-// Rota "/": apresenta o resort. O catálogo completo fica em /servicos.
+
 export default function PaginaInicial() {
   const { carregando, usuario } = useSessao();
   const [categorias, setCategorias] = useState([]);
@@ -31,7 +29,7 @@ export default function PaginaInicial() {
   useEffect(() => {
     chamarApi("/categorias")
       .then((lista) => setCategorias(lista))
-      .catch(() => setCategorias([])); // sem API, a página continua bonita, só sem a seção de experiências
+      .catch(() => setCategorias([])); 
   }, []);
 
   const visitante = !carregando && !usuario;

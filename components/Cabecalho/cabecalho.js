@@ -1,27 +1,41 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import Botao from "@/components/botao/botao";
-import { useSessao, sair, ehEquipe } from "@/lib/sessao";
+import { useSessao, entrar, sair, pegarToken, ehEquipe } from "@/lib/sessao";
+import { chamarApi } from "@/lib/api";
 import styles from "./cabecalho.module.css";
 
 export default function Cabecalho() {
-  const caminho = usePathname(); // a rota atual, ex.: "/servicos/novo"
+  const caminho = usePathname(); // "/servicos/novo"
   const router = useRouter();
-  const equipe = ehEquipe();
-  const [aberto, setAberto] = useState(false);// menu mobile
   const { carregando, usuario } = useSessao();
+  const [aberto, setAberto] = useState(false); // menu no celular
+  const equipe = ehEquipe(usuario);
+
+  // "Novo serviço" só aparece para a equipe (admin e recepcionista)
+  const logado = !!usuario;
+  const papelSalvo = usuario?.papel;
+  useEffect(() => {
+    if (!logado) return;
+    chamarApi("/auth/me")
+      .then((dados) => {
+        if (dados.papel !== papelSalvo) entrar(pegarToken(), dados.nome, dados.papel);
+      })
+      .catch((e) => {
+        if (e.status === 401) sair(); // token vencido ou inválido: volta a ser visitante
+      });
+  }, [logado, papelSalvo]);
 
   // "Novo serviço" só aparece para a equipe (admin e recepcionista)
   const links = [
-    { href: "/", texto: "Início",  icone: "bi-house-door" },
+    { href: "/", texto: "Início", icone: "bi-house-door" },
     { href: "/servicos", texto: "Serviços", icone: "bi-stars" },
     { href: "/categorias", texto: "Categorias", icone: "bi-tags" },
   ];
-
-  if (equipe) links.push({ href: "/servicos/novo", texto: "Novo serviço", icone:  "bi-plus-circle"});
+  if (equipe) links.push({ href: "/servicos/novo", texto: "Novo serviço", icone: "bi-plus-circle" });
 
   const fechar = () => setAberto(false);
 
@@ -101,3 +115,4 @@ export default function Cabecalho() {
     </header>
   );
 }
+
