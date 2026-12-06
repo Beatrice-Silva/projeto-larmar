@@ -4,14 +4,14 @@ import { useState } from "react";
 import Campo from "@/components/Campo/campo";
 import Botao from "@/components/botao/botao";
 import Mensagem from "../Mensagem/mensagem";
-import styles from "./FormServico.module.css"
+import styles from "./formServico.module.css"
 
 const VAZIO = {   
     nome: "",
     duracaoMin: "",
     preco: "",
     categoriaId:"",
-    status: ""}
+    status: "ativo"}
 
     //Form cadastrar e editar
     //Comeca vazio; recebe o servico e comeca preenchido
@@ -42,7 +42,7 @@ const VAZIO = {
         novos.nome = "Informe o nome do serviço."
     if (duracao < 15 || 
         duracao > 480 || duracao % 15 !== 0)
-      novos.duracaoMin = "A duração deve ser múltipla de 15, entre 15 e 480 minuto."
+      novos.duracaoMin = "A duração deve ser múltipla de 15, entre 15 e 480 minutos."
     if (Number(dados.preco) <= 0) 
         novos.preco = "O preço deve ser maior que zero."
     if (dados.categoriaId === "") 
@@ -95,7 +95,8 @@ const VAZIO = {
             erro={erros.nome}
             />
 
-            <div className={styles.linha}>
+            <div className="row">
+            <div className="col-md-6">
             <Campo
             rotulo="Duração (min)"
             id="duracaoMin"
@@ -105,10 +106,12 @@ const VAZIO = {
             onChange={mudar}
             erro={erros.duracaoMin}
             />
+            </div>
             
+            <div className="col-md-6">
             <Campo
-            rotulo="Preco (R$)"
-            id="preço"
+            rotulo="Preço (R$)"
+            id="preco"
             name="preco"
             type="number"
             step="0.01"
@@ -116,6 +119,7 @@ const VAZIO = {
             onChange={mudar}
             erro={erros.preco}
             />
+            </div>
             </div>
 
             <Campo
@@ -146,10 +150,11 @@ const VAZIO = {
             
             >
                 <option value="ativo">Ativo</option>
-                <option value="iantivo">Inativo</option>
+                <option value="inativo">Inativo</option>
             </Campo>
 
             <Botao type="submit" disabled={salvando}>
+                <i className="bi bi-check2-circle me-1" aria-hidden="true" />
                 {salvando ? "Salvando..." : "Salvar"}
             </Botao>
             </form>

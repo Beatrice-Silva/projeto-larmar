@@ -1,43 +1,9 @@
-/* Campo.module.css */
-.campo { 
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem; 
-    margin-bottom: 1rem; 
+.campo label {
+  color: var(--cor-texto);
 }
 
-.campo label{
-    font-weight: bold;
-}
-
-.campo input {
-     width: 100%; 
-     min-width: 0; 
-     box-sizing: border-box; 
-     padding: 0.65rem;
-     }
-     
-.campo small { 
-    color: #a52222; 
-}
-
-.entrada, .comErro{
-    width: 100%;
-    padding: 0.6rem;
-    border: 1px solid var(--cor-borda);
-    border-radius: var(--raio);
-    background: var(--cor-superficie);
-}
-textarea.entrada, textarea.comErro{
-    min-height: 6rem;
-    resize: vertical;
-}
-
-.comErro{
-    border-color: var(--cor-perigo);
-}
-
-.erro{
-    color: var(--cor-perigo);
-    font-size: 0.9rem;
+.entrada {
+  border-radius: 0.8rem;
+  padding: 0.65rem 0.9rem;
+  background-color: rgba(255, 255, 255, 0.9);
 }

@@ -1,0 +1,19 @@
+.rodape {
+  margin-top: 3rem;
+  background: linear-gradient(180deg, #ffffff 0%, var(--cor-agua-clara) 100%);
+  border-top: 1px solid var(--cor-borda);
+  color: #35606d;
+}
+
+.marca {
+  font-weight: 700;
+  color: var(--cor-principal);
+}
+
+.rodape a {
+  color: inherit;
+}
+
+.rodape a:hover {
+  color: var(--cor-principal);
+}

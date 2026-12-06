@@ -15,7 +15,7 @@ export default function RotaProtegida({ children, somenteEquipe = false }) {
     useEffect(() => {
         if (carregando) return
         if (!usuario) router.replace("/login")
-        else if (semPermissao) router.replace("/")
+        else if (semPermissao) router.replace("/servicos")
     }, [carregando, usuario, semPermissao, router])
 
     if (carregando || !usuario || semPermissao)

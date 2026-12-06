@@ -26,7 +26,7 @@ export default function EditarServico() {
     }, [id]);
 
     const salvar = async (dados) => {
-        // manda só os campos que o formulário edita
+        // só os campos que o formulário edita
         const { nome, duracaoMin, preco, status, categoriaId } = dados;
         await chamarApi(`/servicos/${id}`, {
             method: "PUT",

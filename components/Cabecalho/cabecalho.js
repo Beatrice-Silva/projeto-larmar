@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import Botao from "@/components/botao/botao";
@@ -9,55 +10,93 @@ import styles from "./cabecalho.module.css";
 export default function Cabecalho() {
   const caminho = usePathname(); // a rota atual, ex.: "/servicos/novo"
   const router = useRouter();
-  const { usuario } = useSessao();
+  const equipe = ehEquipe();
+  const [aberto, setAberto] = useState(false);// menu mobile
+  const { carregando, usuario } = useSessao();
 
   // "Novo serviço" só aparece para a equipe (admin e recepcionista)
   const links = [
-    { href: "/", texto: "Serviços" },
-    { href: "/categorias", texto: "Categorias" },
+    { href: "/", texto: "Início",  icone: "bi-house-door" },
+    { href: "/servicos", texto: "Serviços", icone: "bi-stars" },
+    { href: "/categorias", texto: "Categorias", icone: "bi-tags" },
   ];
-  if (ehEquipe(usuario)) links.push({ href: "/servicos/novo", texto: "Novo serviço" });
+
+  if (equipe) links.push({ href: "/servicos/novo", texto: "Novo serviço", icone:  "bi-plus-circle"});
+
+  const fechar = () => setAberto(false);
 
   const fazerLogout = () => {
     sair();
+    fechar();
     router.push("/");
   };
 
   return (
-    <header className={styles.cabecalho}>
-      <div>
-        <Link href="/" className={styles.marca}>
-          Resort LarMar
+    <header className={`sticky-top ${styles.cabecalho}`}>
+      <nav className="navbar navbar-expand-lg container">
+        <Link href="/" className="navbar-brand d-flex align-items-center gap-2" onClick={fechar}>
+          <span className={styles.logo}>
+            <i className="bi bi-water" aria-hidden="true" />
+          </span>
+          <span>
+            <span className={styles.nome}>Resort LarMar</span>
+            <span className={styles.lema}>Agendamentos práticos e rápidos</span>
+          </span>
         </Link>
-        <p className={styles.lema}>Agendamentos práticos e rápidos</p>
-      </div>
-      <nav className={styles.menu}>
-        {links.map((link) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            className={caminho === link.href ? styles.ativo : styles.link}
-          >
-            {link.texto}
-          </Link>
-        ))}
-        {usuario ? (
-          <>
-            <span>Olá, {usuario.nome}</span>
-            <Botao variante="secundario" type="button" onClick={fazerLogout}>
-              Sair
-            </Botao>
-          </>
-        ) : (
-          <>
-            <Link href="/login" className={styles.link}>
-              Entrar
-            </Link>
-            <Link href="/cadastro" className={styles.link}>
-              Criar conta
-            </Link>
-          </>
-        )}
+
+        <button
+          className="navbar-toggler"
+          type="button"
+          aria-label="Abrir ou fechar o menu"
+          aria-expanded={aberto}
+          aria-controls="menu-principal"
+          onClick={() => setAberto(!aberto)}
+        >
+          <span className="navbar-toggler-icon" />
+        </button>
+
+        <div id="menu-principal" className={`collapse navbar-collapse ${aberto ? "show" : ""}`}>
+          <ul className="navbar-nav ms-lg-auto align-items-lg-center gap-lg-1">
+            {links.map((link) => (
+              <li key={link.href} className="nav-item">
+                <Link
+                  href={link.href}
+                  className={`nav-link ${caminho === link.href ? "active" : ""}`}
+                  aria-current={caminho === link.href ? "page" : undefined}
+                  onClick={fechar}
+                >
+                  <i className={`bi ${link.icone} me-1`} aria-hidden="true" />
+                  {link.texto}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <div className="d-flex flex-column flex-lg-row align-items-lg-center gap-2 ms-lg-3 mt-3 mt-lg-0">
+            {carregando ? null : usuario ? (
+              <>
+                <span className={styles.saudacao}>
+                  <i className="bi bi-person-circle me-1" aria-hidden="true" />
+                  Olá, {usuario.nome}
+                  {equipe && <span className={`badge ms-2 ${styles.papel}`}>{usuario.papel}</span>}
+                </span>
+                <Botao variante="secundario" type="button" onClick={fazerLogout}>
+                  <i className="bi bi-box-arrow-right me-1" aria-hidden="true" />
+                  Sair
+                </Botao>
+              </>
+            ) : (
+              <>
+                <Link href="/login" className="btn btn-outline-primary rounded-pill" onClick={fechar}>
+                  Entrar
+                </Link>
+                <Link href="/cadastro" className="btn btn-primary rounded-pill" onClick={fechar}>
+                  Criar conta
+                </Link>
+              </>
+            )}
+          </div>
+        </div>
       </nav>
     </header>
   );

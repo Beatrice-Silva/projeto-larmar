@@ -57,7 +57,7 @@ export default function PaginaCategorias() {
     }
 
         if(carregando) return <Carregando />
-
+    
         /*
         const proximoId = Math.max(0, ...categorias.map((c) => c.id)) + 1
             setCategorias([...categorias, {id : proximoId, nome: nomeLimpo}]);

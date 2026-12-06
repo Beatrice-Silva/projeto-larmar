@@ -1,8 +1,10 @@
-.grade {
-  list-style: none;
-  margin: var(--espaco) 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: var(--espaco);
+.vazio {
+  border: 2px dashed var(--cor-borda);
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.icone {
+  font-size: 3rem;
+  color: var(--cor-agua);
 }

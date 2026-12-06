@@ -1,43 +1,62 @@
 .cabecalho {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1.5rem;
-  padding: 0.75rem var(--espaco);
-  background: var(--cor-superficie);
-  border-bottom: 1px solid var(--cor-borda);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border-bottom: 1px solid rgba(14, 116, 144, 0.15);
+  z-index: 1030;
 }
 
-.marca {
-  font-size: 1.3rem;
-  font-weight: bold;
+.logo {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 15px 15px 15px 5px;
+  background: linear-gradient(135deg, var(--cor-agua), var(--cor-principal));
+  color: #fff;
+  font-size: 1.25rem;
+  box-shadow: 0 6px 16px rgba(14, 116, 144, 0.3);
+}
+
+.nome {
+  display: block;
+  font-weight: 800;
+  line-height: 1.1;
   color: var(--cor-principal);
-  text-decoration: none;
 }
 
 .lema {
-  margin: 0;
-  font-size: 0.85rem;
-  opacity: 0.75;
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 400;
+  color: #4b6b76;
 }
 
-.menu {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1rem;
+/* link da página atual em destaque, como uma pílula */
+.cabecalho :global(.nav-link) {
+  border-radius: 999px;
+  padding-left: 0.9rem;
+  padding-right: 0.9rem;
+  color: var(--cor-texto);
 }
 
-.link,
-.ativo {
-  padding: 0.25rem 0;
-  border-bottom: 2px solid transparent;
-  color: inherit;
-  text-decoration: none;
+.cabecalho :global(.nav-link:hover) {
+  background: rgba(14, 116, 144, 0.08);
 }
 
-.ativo {
-  border-bottom-color: var(--cor-principal);
-  font-weight: bold;
+.cabecalho :global(.nav-link.active) {
+  background: rgba(14, 116, 144, 0.12);
+  color: var(--cor-principal);
+  font-weight: 600;
+}
+
+.saudacao {
+  font-size: 0.95rem;
+  color: var(--cor-texto);
+}
+
+.papel {
+  background: var(--cor-agua-clara);
+  color: var(--cor-principal);
+  text-transform: capitalize;
 }

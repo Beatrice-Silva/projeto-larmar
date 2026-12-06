@@ -14,7 +14,7 @@ import styles from "./detalhe.module.css";
 
 
 export default function DetalheServico() {
-  const { id } = useParams(); // sempre texto!
+  const { id } = useParams(); // sempre texto
   const router = useRouter();
   const { usuario } = useSessao();
   const [ servico, setServico] = useState(null);

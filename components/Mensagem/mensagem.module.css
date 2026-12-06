@@ -1,16 +1,4 @@
-/* Mensagem.module.css */
-.Mensagem {
-    margin: 0 0 var(--espaco);
-    padding: 0.75rem 1rem;
-    border: 1px solid currentColor;
-    border-radius: var(--raio);
-}
-.info {
-    color: #374151;
-}
-.erro {
-    color: #a52222;
-}
-.sucesso {
-    color: #166534;
+.mensagem {
+  border-radius: 1rem;
+  border-width: 1px;
 }

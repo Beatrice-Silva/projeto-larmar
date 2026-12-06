@@ -2,12 +2,16 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
+import PainelAuth from "@/components/PainelAuth/PainelAuth";
 import Campo from "@/components/Campo/campo";
 import Botao from "@/components/botao/botao";
 import Mensagem from "@/components/Mensagem/mensagem";
+//import styles from "./cadastro.module.css";
 import { chamarApi } from "@/lib/api";
-import styles from "./cadastro.module.css";
 
+
+//Rota: /cadastro. Formulário de cadastro de usuário. Ao enviar, chama a API e redireciona para login.
 export default function Cadastro() {
   const router = useRouter();
   const [nome, setNome] = useState("");
@@ -33,7 +37,7 @@ export default function Cadastro() {
         method: "POST",
         body: { nome, email, senha },
       });
-      router.replace("/auth/login");
+      router.replace("/login");
     } catch (e) {
       // ex.: 409 "Este e-mail já está cadastrado"
       setErro(e.message);
@@ -42,8 +46,19 @@ export default function Cadastro() {
   };
 
   return (
-    <form className={styles.cadastro} onSubmit={enviar} noValidate>
-      <h1>Criar conta</h1>
+    <PainelAuth icone="bi-person-plus"titulo="Criar conta"
+    subtitulo="Preencha os campos abaixo para criar sua conta."
+    rodape={
+      <>
+        <p>
+          Já tem uma conta? <Link href="/login">Faça login</Link>
+        </p>
+      </>
+    }
+    >
+    <form  onSubmit={enviar} 
+    //className={styles.cadastro} onSubmit={enviar} 
+      noValidate>
       <Mensagem tipo="erro">{erro}</Mensagem>
       <Campo
         rotulo="Nome"
@@ -65,9 +80,12 @@ export default function Cadastro() {
         value={senha}
         onChange={(e) => setSenha(e.target.value)}
       />
+      <div className="d-grid">
        <Botao type="submit" disabled={enviando}>
         {enviando ? "Criando..." : "Criar conta"}
       </Botao> 
+      </div>
     </form>
+    </PainelAuth>
   );
 }
