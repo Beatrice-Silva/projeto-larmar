@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Resort LarMar - Front-end
+### Agendamento de Serviços
 
-## Getting Started
+Site com o catálogo de serviços do resort. Qualquer pessoa vê os serviços,
+os preços e a duração, filtrado por categoria e ordena por preço ou duração.
+Quem está logado como administrador ou recepcionista cadastra, edita e exclui serviços e cadastra categorias novas, mas não as exclui devido a regra de chave primária no banco de dados.
 
-First, run the development server:
+Projeto final do curso, tema Agendamento de Serviços.
+
+## Tecnologias
+
+- Next.js 16 com App Router, JavaScript
+- Bootstrap + CSS Modules, um componente por pasta
+- Fetch com `chamarApi` em `lib/api`
+- Sessão com token JWT salvo no `localStorage` em `lib/sessao`
+
+## Links publicados
+
+- Front: https://projeto-larmar.vercel.app
+- Back: https://projeto-larmar-backend.onrender.com
+
+## Como rodar no computador
+
+Precisa do Node.js instalado.
 
 ```bash
+# entra na pasta do front
+cd frontend
+
+# instala as dependências
+npm i
+
+# cria o arquivo de variáveis
+# copia o .env.example para .env.local e ajusta se precisar
+cp .env.example .env.local
+
+# roda em modo desenvolvimento
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
