@@ -26,21 +26,20 @@ export default function EditarServico() {
             .finally(() => setCarregando(false));
     }, [id]);
 
-   const salvar = async (dados) => {
-    await chamarApi("/servicos/${id}", {
-    method: "POST",
+const salvar = async (dados) => {
+  await chamarApi(`/servicos/${id}`, {
+    method: "PUT",
     body: {
       nome: dados.nome.trim(),
       duracaoMin: Number(dados.duracaoMin),
       preco: Number(String(dados.preco).replace(",", ".")),
       status: dados.status,
       categoriaId: Number(dados.categoriaId),
-        },
-        });
+    },
+  });
 
-    router.push("/servicos/${id}");
-    }       
-
+  router.push(`/servicos/${id}`);
+}
         
     
 
